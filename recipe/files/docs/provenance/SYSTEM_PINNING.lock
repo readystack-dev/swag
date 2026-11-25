@@ -1,0 +1,10 @@
+ca-certificates
+tzdata
+curl
+tini
+openssl
+libpcre2-8-0
+libssl3t64
+zlib1g
+iptables
+libcap2-bin

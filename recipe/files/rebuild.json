@@ -1,0 +1,36 @@
+{
+  "bases": [
+    {
+      "digest": "sha256:9a04f13b3f80ef056361e30868593b1cfd2279fe19e4081cb93a90bf56819d6a",
+      "layout": "bases/ubuntu_24.04_9c7f200c07e3.oci",
+      "ref": "ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289"
+    }
+  ],
+  "engine": {
+    "archive": "toolchain/buildkit.tar",
+    "image_digest": "sha256:e0e67ea9c4bb07bdef683e29f70f3b623d1eb9c82274a9ec04e6bb0511449fb0",
+    "kind": "buildkit",
+    "tag": "moby/buildkit:v0.31.2"
+  },
+  "inputs": {
+    "context": ".",
+    "dockerfile": "Dockerfile.offline.pinned",
+    "mtime_policy": "clamp",
+    "source_date_epoch": 1795576483,
+    "tree_hash": "sha256:9017f7cc68909b9c8363f7dfac4871191e72c489ec5e2c0081afabd331b36a4d"
+  },
+  "probe": {
+    "env": {
+      "SWAG_CERTBOT": "false"
+    },
+    "exec": "curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/ | grep -qE '^[23]'",
+    "port": 8080,
+    "timeout_s": 180
+  },
+  "schema": "readystack-rebuild-bundle/v0.1",
+  "subject": {
+    "config_digest": "sha256:dd85e0fc723120f11136cd51783486054579d2f326bb5c2a3958c79ce6e72682",
+    "image_manifest_digest": "sha256:9a4207e17f5434a4c37594fc0d65b717d983d597375c771cc9e67d79899d4eb9",
+    "name": "docker.io/readystack/swag:5.10.0-CE-ubuntu24.04-r1"
+  }
+}

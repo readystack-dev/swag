@@ -1,0 +1,146 @@
+{
+  "apt_refresh": [
+    {
+      "min_version": "5.38.2-3.2ubuntu0.7",
+      "package": "perl-base",
+      "reason": "USN-9006-1: perl-base 5.38.2-3.2ubuntu0.6 -> 5.38.2-3.2ubuntu0.7"
+    },
+    {
+      "min_version": "2.39-0ubuntu8.12",
+      "package": "libc-bin",
+      "reason": "UBUNTU-CVE-2026-84243: libc-bin 2.39-0ubuntu8.9 -> 2.39-0ubuntu8.12"
+    },
+    {
+      "min_version": "2.39-0ubuntu8.12",
+      "package": "libc6",
+      "reason": "UBUNTU-CVE-2026-84243: libc6 2.39-0ubuntu8.9 -> 2.39-0ubuntu8.12"
+    },
+    {
+      "min_version": "0.10.6-2ubuntu0.6",
+      "package": "libssh-4",
+      "reason": "USN-9187-1: libssh-4 0.10.6-2ubuntu0.5 -> 0.10.6-2ubuntu0.6"
+    }
+  ],
+  "build_method": "source-rebuild-python",
+  "chain_id": 1253,
+  "dep_bumps": [],
+  "expected_residuals": [],
+  "images": [
+    {
+      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "ref": "ubuntu:24.04",
+      "role": "builder"
+    },
+    {
+      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "ref": "ubuntu:24.04",
+      "role": "base"
+    }
+  ],
+  "mod_replaces": [],
+  "runtime_packages": [
+    "ca-certificates",
+    "tzdata",
+    "curl",
+    "tini",
+    "openssl",
+    "libpcre2-8-0",
+    "libssl3t64",
+    "zlib1g",
+    "iptables",
+    "libcap2-bin"
+  ],
+  "schema": "kitforge.toolchain_lock.v1",
+  "slug": "swag",
+  "source": {
+    "app_copies": [
+      {
+        "dst": "/defaults",
+        "src": "rs-defaults"
+      }
+    ],
+    "build_packages": [
+      "gcc",
+      "g++",
+      "make",
+      "pkg-config",
+      "libc6-dev",
+      "libffi-dev",
+      "libssl-dev",
+      "git",
+      "curl",
+      "ca-certificates"
+    ],
+    "builder_image": "ubuntu:24.04",
+    "commit": "ff97d5dd935c583300a15cc77b77b4c457da838a",
+    "commit_epoch": 1795258129,
+    "native_build": {
+      "build_packages": [
+        "build-essential",
+        "libpcre2-dev",
+        "libssl-dev",
+        "zlib1g-dev"
+      ],
+      "cmds": [
+        "tar -xzf downloads/nginx-1.30.7.tar.gz && tar -xzf downloads/headers-more-nginx-module-0.41.tar.gz && cd nginx-1.30.7 && ./configure --prefix=/opt/nginx --sbin-path=/opt/nginx/sbin/nginx --conf-path=/etc/nginx/nginx.conf --modules-path=/opt/nginx/modules --error-log-path=/dev/stderr --http-log-path=/dev/stdout --pid-path=/run/swag/nginx.pid --lock-path=/run/swag/nginx.lock --http-client-body-temp-path=/tmp/nginx/client_body --http-proxy-temp-path=/tmp/nginx/proxy --http-fastcgi-temp-path=/tmp/nginx/fastcgi --http-uwsgi-temp-path=/tmp/nginx/uwsgi --http-scgi-temp-path=/tmp/nginx/scgi --with-threads --with-file-aio --with-pcre-jit --with-http_ssl_module --with-http_v2_module --with-http_v3_module --with-http_realip_module --with-http_addition_module --with-http_sub_module --with-http_dav_module --with-http_gunzip_module --with-http_gzip_static_module --with-http_auth_request_module --with-http_secure_link_module --with-http_slice_module --with-http_stub_status_module --with-stream --with-stream_ssl_module --with-stream_ssl_preread_module --with-stream_realip_module --with-mail --with-mail_ssl_module --add-module=../headers-more-nginx-module-0.41 --with-cc-opt='-O2 -fstack-protector-strong -D_FORTIFY_SOURCE=2 -ffile-prefix-map=/native=.' --with-ld-opt='-Wl,-z,relro,-z,now' && make -j\"$(nproc)\" && make install && strip /opt/nginx/sbin/nginx && /opt/nginx/sbin/nginx -V",
+        "tar -xzf downloads/fail2ban-1.1.1.tar.gz && mv fail2ban-1.1.1 /opt/fail2ban && rm -rf /opt/fail2ban/fail2ban/tests /opt/fail2ban/.github && cp -R /opt/fail2ban/config /etc/fail2ban && sed -i 's/#allowipv6 = auto/allowipv6 = auto/' /etc/fail2ban/fail2ban.conf"
+      ],
+      "downloads": [
+        {
+          "name": "nginx-1.30.7.tar.gz",
+          "sha256": "2565b5c837050e958f70fb0f73c48e2bca4542ad349fd356f46fb0c72610bc6e",
+          "url": "https://nginx.org/download/nginx-1.30.7.tar.gz"
+        },
+        {
+          "name": "headers-more-nginx-module-0.41.tar.gz",
+          "sha256": "800eba641c29b89dfd00a97ccac314a2b7768bdd85ea37ed819452494a5633cd",
+          "url": "https://github.com/openresty/headers-more-nginx-module/archive/refs/tags/v0.41.tar.gz"
+        },
+        {
+          "name": "fail2ban-1.1.1.tar.gz",
+          "sha256": "4be0ea0488e32de260058462a44a040f0542cd26a9fb6fa6d2514f9dd8ec1609",
+          "url": "https://github.com/fail2ban/fail2ban/archive/refs/tags/1.1.1.tar.gz"
+        }
+      ],
+      "outputs": [
+        {
+          "dst": "/opt/nginx",
+          "src": "/opt/nginx"
+        },
+        {
+          "dst": "/etc/nginx",
+          "src": "/etc/nginx"
+        },
+        {
+          "dst": "/opt/fail2ban",
+          "src": "/opt/fail2ban"
+        },
+        {
+          "dst": "/etc/fail2ban",
+          "src": "/etc/fail2ban"
+        }
+      ]
+    },
+    "pip_wheel_args": [
+      "--prefer-binary"
+    ],
+    "python_runtime": {
+      "provider": "ubuntu-source",
+      "sha256": "b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+      "version": "3.12.16"
+    },
+    "python_version": "3.12",
+    "ref": "5.10.0-ls503",
+    "repo": "https://github.com/linuxserver/docker-swag",
+    "requirements_file": "readystack-requirements.txt",
+    "source_date_epoch": 1795576483,
+    "source_date_epoch_basis": "release-cut",
+    "source_date_epoch_provenance": "the time release 5.10.0-CE-ubuntu24.04-r1 was cut (2026-11-25T03:14:43Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit ff97d5dd935c, dated 2026-11-21T10:48:49Z (source.commit_epoch).",
+    "source_prep": [
+      "cd /tmp && curl -fsSL --retry 5 -o base.tgz https://codeload.github.com/linuxserver/docker-baseimage-alpine-nginx/tar.gz/30e1ccd3ede168ba429f06371cf8c5f81b7b37f0 && curl -fsSL --retry 5 -o proxy.tgz https://codeload.github.com/linuxserver/reverse-proxy-confs/tar.gz/76eed75fdf5da41de268a61c6df673cb8ae6f5ba && printf '%s\\n' '686cc8de2e42c6850bf392766ed9790844e60fb47a30d3fd8e16c368f3527ac0  base.tgz' '22af7879e71e6f58654bd0fe3e95c503855d3bfa2471691d52a510f4cafc994f  proxy.tgz' | sha256sum -c - && mkdir -p base proxy /src/rs-defaults/nginx/proxy-confs && tar -xzf base.tgz -C base --strip-components 1 && tar -xzf proxy.tgz -C proxy --strip-components 1 && cp -R base/root/defaults/. /src/rs-defaults/ && cp -R /src/root/defaults/. /src/rs-defaults/ && cp proxy/*.sample /src/rs-defaults/nginx/proxy-confs/ && rm -rf base proxy base.tgz proxy.tgz && test -f /src/rs-defaults/nginx/nginx.conf.sample && test -f /src/rs-defaults/nginx/proxy.conf.sample && test \"$(ls /src/rs-defaults/nginx/proxy-confs | wc -l)\" -gt 300",
+      "sed -i -e 's|#ssl_stapling on;|ssl_stapling on;|' -e 's|#ssl_stapling_verify on;|ssl_stapling_verify on;|' -e 's|#ssl_trusted_certificate /config/keys/cert.crt;|ssl_trusted_certificate /config/keys/cert.crt;|' /src/rs-defaults/nginx/ssl.conf.sample",
+      "printf '%s\\n' certbot==@VERSION_BARE@ certbot-dns-acmedns==0.1.0 certbot-dns-aliyun==2.0.0 certbot-dns-azure==1.5.0 certbot-dns-bunny==3.0.0 certbot-dns-cloudflare==@VERSION_BARE@ certbot-dns-cpanel==0.4.0 certbot-dns-desec==1.3.2 certbot-dns-digitalocean==@VERSION_BARE@ certbot-dns-directadmin==1.0.15 certbot-dns-dnsimple==@VERSION_BARE@ certbot-dns-dnsmadeeasy==@VERSION_BARE@ certbot-dns-dnspod==0.1.0 certbot-dns-do==0.31.0 certbot-dns-domeneshop==0.2.9 certbot-dns-dreamhost==1.0 certbot-dns-duckdns==1.9.0 certbot-dns-dynudns==0.0.6 certbot-dns-freedns==0.2.0 certbot-dns-gehirn==@VERSION_BARE@ certbot-dns-glesys==2.1.0 certbot-dns-godaddy==2.8.0 certbot-dns-google==@VERSION_BARE@ certbot-dns-he==1.0.0 certbot-dns-hetzner-cloud==1.1.0 certbot-dns-hetzner==4.0.0 certbot-dns-infomaniak==0.3.3 certbot-dns-inwx==3.0.3 certbot-dns-ionos==2024.11.9 certbot-dns-linode==@VERSION_BARE@ certbot-dns-loopia==1.0.1 certbot-dns-luadns==@VERSION_BARE@ certbot-dns-mijn-host==0.0.10 certbot-dns-namecheap==1.0.0 certbot-dns-netcup==2.1.0 certbot-dns-njalla==2.0.2 certbot-dns-nsone==@VERSION_BARE@ certbot-dns-ovh==@VERSION_BARE@ certbot-dns-porkbun==0.11.0 certbot-dns-rfc2136==@VERSION_BARE@ certbot-dns-route53==@VERSION_BARE@ certbot-dns-sakuracloud==@VERSION_BARE@ certbot-dns-standalone==1.2.1 certbot-dns-transip==0.5.2 certbot-dns-vultr==1.1.0 certbot-plugin-gandi==1.5.0 setuptools==84.2.1 > /src/readystack-requirements.txt"
+    ]
+  },
+  "version": "5.10.0"
+}

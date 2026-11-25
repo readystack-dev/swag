@@ -1,0 +1,8 @@
+image_manifest_digest=sha256:9a4207e17f5434a4c37594fc0d65b717d983d597375c771cc9e67d79899d4eb9
+config_digest=sha256:dd85e0fc723120f11136cd51783486054579d2f326bb5c2a3958c79ce6e72682
+tag=readystack/swag:5.10.0-CE-ubuntu24.04-r1
+probe_port=8080
+probe_path=/
+probe_timeout=180
+verify_env=SWAG_CERTBOT=false
+probe_exec=curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/ | grep -qE '^[23]'
