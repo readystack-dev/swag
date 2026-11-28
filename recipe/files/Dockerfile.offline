@@ -5,7 +5,7 @@
 # build debs, by the same command the vendor stage ran; linked against Ubuntu's libraries (debs the scan
 # sees, apt fixes). The runtime takes /usr/local from this stage and none of the toolchain.
 FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS cpython
-ARG SOURCE_DATE_EPOCH=1795576483
+ARG SOURCE_DATE_EPOCH=1795644284
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 COPY vendored/python/debs/ /tmp/cpython-debs/
 COPY vendored/python/Python-3.12.16.tar.xz /tmp/Python-3.12.16.tar.xz
@@ -40,7 +40,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs --mount=type=bind,so
     dpkg --configure -a && bad= && for d in "$@"; do p=$(dpkg-deb -f "$d" Package) v=$(dpkg-deb -f "$d" Version); \
       case "$(dpkg-query -W -f='${Version} ${db:Status-Abbrev}' "$p" 2>/dev/null)" in "$v ii"*) ;; *) bad="$bad $p=$v" ;; esac; done && \
     { [ -z "$bad" ] || { echo "vendored debs not installed at their vendored version:$bad" >&2; false; }; }
-ARG SOURCE_DATE_EPOCH=1795576483
+ARG SOURCE_DATE_EPOCH=1795644284
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 COPY vendored/native-downloads/ /native/downloads/
 WORKDIR /native
@@ -59,7 +59,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
     ldconfig && \
     rm -rf /var/lib/apt/lists/* \
            /var/log/dpkg.log /var/log/alternatives.log /var/log/apt /var/cache/ldconfig/aux-cache /var/cache/fontconfig
-ARG SOURCE_DATE_EPOCH=1795576483
+ARG SOURCE_DATE_EPOCH=1795644284
 RUN groupadd -r swag && useradd -r -g swag -d /var/lib/swag -m swag && \
     mkdir -p /config /run/swag /tmp/nginx && chown -R swag:swag /config /run/swag /tmp/nginx && \
     : "${SOURCE_DATE_EPOCH:?SOURCE_DATE_EPOCH must be set for a reproducible build}" && \
@@ -76,10 +76,15 @@ COPY nginx-root.conf /etc/nginx/nginx.conf
 RUN { mkdir -p /usr/libexec/readystack && cp /usr/bin/setpriv /usr/libexec/readystack/netadmin-setpriv && chmod 0755 /usr/libexec/readystack/netadmin-setpriv && setcap cap_net_admin=+ep /usr/libexec/readystack/netadmin-setpriv && getcap /usr/libexec/readystack/netadmin-setpriv | grep -q 'cap_net_admin=ep'; } || { echo 'could not set up the NET_ADMIN launcher' >&2; exit 1; }; cp /usr/local/distutils-precedence.pth /usr/local/lib/python3.12/site-packages/distutils-precedence.pth || { echo 'setuptools distutils shim missing' >&2; exit 1; }; { /opt/nginx/sbin/nginx -V 2>&1 | grep -q 'nginx/1.30.7' && certbot --version | grep -qx 'certbot 5.10.0' && certbot plugins --authenticators --config-dir /tmp/rs-certbot/config --work-dir /tmp/rs-certbot/work --logs-dir /tmp/rs-certbot/logs 2>&1 | grep -q 'dns-transip' && rm -rf /tmp/rs-certbot && test ! -e /var/log/letsencrypt && test ! -e /etc/letsencrypt && PYTHONPATH=/opt/fail2ban python -c 'import fail2ban.version as v; assert v.version == "1.1.1"'; } || { echo 'nginx, certbot or fail2ban check failed' >&2; exit 1; }; getcap /usr/libexec/readystack/netadmin-setpriv | grep -q cap_net_admin || { echo 'the NET_ADMIN launcher lost its file capability' >&2; exit 1; }; rm -rf /usr/local/lib/python3.12/site-packages/pip /usr/local/lib/python3.12/site-packages/pip-*.dist-info /usr/local/bin/pip /usr/local/bin/pip3 /usr/local/bin/pip3.12; chown -R swag:swag /var/lib/swag /usr/local; chown swag:swag /usr/local/bin/swag-entrypoint.sh; chown swag:swag /etc/nginx/nginx.conf; chmod 0755 /usr/local/bin/swag-entrypoint.sh
 LABEL org.opencontainers.image.licenses="GPL-3.0-only AND Apache-2.0 AND BSD-2-Clause AND GPL-2.0-or-later"
 LABEL org.opencontainers.image.title="SWAG"
-LABEL org.opencontainers.image.source="https://github.com/linuxserver/docker-swag"
+LABEL org.opencontainers.image.source="https://github.com/readystack-dev/swag"
 LABEL org.opencontainers.image.description="SWAG is linuxserver.io's Secure Web Application Gateway: an nginx reverse proxy that obtains and renews Let's Encrypt certificates with certbot (HTTP or 45 DNS providers) and can ban abusers with fail2ban. This image runs it with nginx 1.30 and certbot 5.9 built from source on Ubuntu 24.04, as a non-root user, with linuxserver's configuration and proxy samples."
-LABEL org.opencontainers.image.version="5.10.0-CE-ubuntu24.04-r1"
+LABEL org.opencontainers.image.version="5.10.0-CE-ubuntu24.04-r2"
 LABEL org.opencontainers.image.revision="ff97d5dd935c583300a15cc77b77b4c457da838a"
+LABEL readystack.upstream.source="https://github.com/linuxserver/docker-swag"
+LABEL org.opencontainers.image.url="https://readystack.dev/products/swag"
+LABEL org.opencontainers.image.documentation="https://github.com/readystack-dev/swag#readme"
+LABEL org.opencontainers.image.authors="ReadyStack <contact@readystack.dev>"
+LABEL org.opencontainers.image.vendor="ReadyStack.dev"
 HEALTHCHECK --interval=10s --timeout=120s --start-period=60s \
   CMD curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/ | grep -qE '^[23]' || exit 1
 USER swag
