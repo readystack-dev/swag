@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "swag",
-  "image": "readystack/swag:5.10.0-CE-ubuntu24.04-r2",
+  "image": "readystack/swag:5.10.0-CE-ubuntu24.04-r3",
   "build_method": "source-rebuild-python",
   "source": {
     "repo": "https://github.com/linuxserver/docker-swag",
@@ -90,8 +90,8 @@
         "dst": "/defaults"
       }
     ],
-    "source_date_epoch": 1795644284,
-    "source_date_epoch_provenance": "the time release 5.10.0-CE-ubuntu24.04-r2 was cut (2026-11-25T22:04:44Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit ff97d5dd935c, dated 2026-11-21T10:48:49Z (source.commit_epoch).",
+    "source_date_epoch": 1796191651,
+    "source_date_epoch_provenance": "the time release 5.10.0-CE-ubuntu24.04-r3 was cut (2026-12-02T06:07:31Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit ff97d5dd935c, dated 2026-11-21T10:48:49Z (source.commit_epoch).",
     "source_date_epoch_basis": "release-cut",
     "commit_epoch": 1795258129
   },

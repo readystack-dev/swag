@@ -21,9 +21,9 @@
       "reason": "USN-9187-1: libssh-4 0.10.6-2ubuntu0.5 -> 0.10.6-2ubuntu0.6"
     },
     {
-      "min_version": "2.6.1-2ubuntu0.7",
+      "min_version": "2.6.1-2ubuntu0.8",
       "package": "libexpat1",
-      "reason": "USN-9196-1: libexpat1 2.6.1-2ubuntu0.6 -> 2.6.1-2ubuntu0.7"
+      "reason": "USN-9276-1: libexpat1 2.6.1-2ubuntu0.7 -> 2.6.1-2ubuntu0.8"
     },
     {
       "min_version": "1.20.1-6ubuntu2.12",
@@ -44,20 +44,30 @@
       "min_version": "1.20.1-6ubuntu2.12",
       "package": "libkrb5support0",
       "reason": "CVE-2026-107364, CVE-2026-107708, CVE-2026-107778, CVE-2026-107884 \u2026: libkrb5support0 1.20.1-6ubuntu2.10 -> 1.20.1-6ubuntu2.12"
+    },
+    {
+      "min_version": "2.1.28+dfsg1-5ubuntu3.2",
+      "package": "libsasl2-2",
+      "reason": "USN-9275-1: libsasl2-2 2.1.28+dfsg1-5ubuntu3.1 -> 2.1.28+dfsg1-5ubuntu3.2"
+    },
+    {
+      "min_version": "2.1.28+dfsg1-5ubuntu3.2",
+      "package": "libsasl2-modules-db",
+      "reason": "USN-9275-1: libsasl2-modules-db 2.1.28+dfsg1-5ubuntu3.1 -> 2.1.28+dfsg1-5ubuntu3.2"
     }
   ],
   "build_method": "source-rebuild-python",
-  "chain_id": 1278,
+  "chain_id": 1364,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
     {
-      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "builder"
     },
     {
-      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -158,9 +168,9 @@
     "ref": "5.10.0-ls503",
     "repo": "https://github.com/linuxserver/docker-swag",
     "requirements_file": "readystack-requirements.txt",
-    "source_date_epoch": 1795644284,
+    "source_date_epoch": 1796191651,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 5.10.0-CE-ubuntu24.04-r2 was cut (2026-11-25T22:04:44Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit ff97d5dd935c, dated 2026-11-21T10:48:49Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release 5.10.0-CE-ubuntu24.04-r3 was cut (2026-12-02T06:07:31Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit ff97d5dd935c, dated 2026-11-21T10:48:49Z (source.commit_epoch).",
     "source_prep": [
       "cd /tmp && curl -fsSL --retry 5 -o base.tgz https://codeload.github.com/linuxserver/docker-baseimage-alpine-nginx/tar.gz/30e1ccd3ede168ba429f06371cf8c5f81b7b37f0 && curl -fsSL --retry 5 -o proxy.tgz https://codeload.github.com/linuxserver/reverse-proxy-confs/tar.gz/76eed75fdf5da41de268a61c6df673cb8ae6f5ba && printf '%s\\n' '686cc8de2e42c6850bf392766ed9790844e60fb47a30d3fd8e16c368f3527ac0  base.tgz' '22af7879e71e6f58654bd0fe3e95c503855d3bfa2471691d52a510f4cafc994f  proxy.tgz' | sha256sum -c - && mkdir -p base proxy /src/rs-defaults/nginx/proxy-confs && tar -xzf base.tgz -C base --strip-components 1 && tar -xzf proxy.tgz -C proxy --strip-components 1 && cp -R base/root/defaults/. /src/rs-defaults/ && cp -R /src/root/defaults/. /src/rs-defaults/ && cp proxy/*.sample /src/rs-defaults/nginx/proxy-confs/ && rm -rf base proxy base.tgz proxy.tgz && test -f /src/rs-defaults/nginx/nginx.conf.sample && test -f /src/rs-defaults/nginx/proxy.conf.sample && test \"$(ls /src/rs-defaults/nginx/proxy-confs | wc -l)\" -gt 300",
       "sed -i -e 's|#ssl_stapling on;|ssl_stapling on;|' -e 's|#ssl_stapling_verify on;|ssl_stapling_verify on;|' -e 's|#ssl_trusted_certificate /config/keys/cert.crt;|ssl_trusted_certificate /config/keys/cert.crt;|' /src/rs-defaults/nginx/ssl.conf.sample",
