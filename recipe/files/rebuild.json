@@ -16,8 +16,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796191651,
-    "tree_hash": "sha256:5d7bf7033710738422a35da0ca5a8223548c1c93396df239bc388fbfdea053a3"
+    "source_date_epoch": 1796393175,
+    "tree_hash": "sha256:26c6061a332efd160b7050853f7dd1a0328c6f1cd5aa496cfaa7f3cd0da4156a"
   },
   "probe": {
     "env": {
@@ -29,8 +29,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:31ba4ae9b37b67d77bbd2202694713dc08515aa2f9178f8f2a38b8623627dc3e",
-    "image_manifest_digest": "sha256:f7f9aad881b83c460f0fed072b8b57863911fbc5f80bd1183a5be6623e4ce6a9",
-    "name": "docker.io/readystack/swag:5.10.0-CE-ubuntu24.04-r3"
+    "config_digest": "sha256:3015de479f503ac60bad1abfe1cfd4685dd33bfc9378f3a432ccf3449adc17dd",
+    "image_manifest_digest": "sha256:074bfb7e621c112d1227ae21a5c5ff5d3f8db7d71eec42e0671593037522888e",
+    "name": "docker.io/readystack/swag:5.10.0-CE-ubuntu24.04-r4"
   }
 }

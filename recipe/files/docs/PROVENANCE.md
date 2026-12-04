@@ -1,4 +1,4 @@
-# Provenance — SWAG (`5.10.0-CE-ubuntu24.04-r3`)
+# Provenance — SWAG (`5.10.0-CE-ubuntu24.04-r4`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -13,18 +13,18 @@ Every item below is copied from a record in this archive; the record is named in
 
 - Method: `source-rebuild-python`; base image `ubuntu:24.04`
 - Compiled with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1796191651` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1796393175` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/swag:5.10.0-CE-ubuntu24.04-r3` — index digest `sha256:788db4124c823030fad4d03bf80e43127e9f51797cefd46d5bc9da4623a6bf99` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:f7f9aad881b83c460f0fed072b8b57863911fbc5f80bd1183a5be6623e4ce6a9` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/swag:5.10.0-CE-ubuntu24.04-r4` — index digest `sha256:0d6bbf47100074185c7c6072988575bfc1a8fec0273a060659db66d2165d4712` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:074bfb7e621c112d1227ae21a5c5ff5d3f8db7d71eec42e0671593037522888e` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/swag:5.10.0-CE-ubuntu24.04-r3`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/swag:5.10.0-CE-ubuntu24.04-r4`
 
 ## Pinned inputs, and why
 
@@ -32,5 +32,5 @@ Every item below is copied from a record in this archive; the record is named in
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-swag-5.10.0-CE-ubuntu24.04-r3.trail.json`, published beside this archive and signed with the release key (`ReadyStack-swag-5.10.0-CE-ubuntu24.04-r3.trail.json.sigstore`), and readable at https://readystack.dev/products/swag/trail/5.10.0-CE-ubuntu24.04-r3.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-swag-5.10.0-CE-ubuntu24.04-r4.trail.json`, published beside this archive and signed with the release key (`ReadyStack-swag-5.10.0-CE-ubuntu24.04-r4.trail.json.sigstore`), and readable at https://readystack.dev/products/swag/trail/5.10.0-CE-ubuntu24.04-r4.
 

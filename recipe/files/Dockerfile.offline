@@ -5,7 +5,7 @@
 # build debs, by the same command the vendor stage ran; linked against Ubuntu's libraries (debs the scan
 # sees, apt fixes). The runtime takes /usr/local from this stage and none of the toolchain.
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS cpython
-ARG SOURCE_DATE_EPOCH=1796191651
+ARG SOURCE_DATE_EPOCH=1796393175
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 COPY vendored/python/debs/ /tmp/cpython-debs/
 COPY vendored/python/Python-3.12.16.tar.xz /tmp/Python-3.12.16.tar.xz
@@ -40,7 +40,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs --mount=type=bind,so
     dpkg --configure -a && bad= && for d in "$@"; do p=$(dpkg-deb -f "$d" Package) v=$(dpkg-deb -f "$d" Version); \
       case "$(dpkg-query -W -f='${Version} ${db:Status-Abbrev}' "$p" 2>/dev/null)" in "$v ii"*) ;; *) bad="$bad $p=$v" ;; esac; done && \
     { [ -z "$bad" ] || { echo "vendored debs not installed at their vendored version:$bad" >&2; false; }; }
-ARG SOURCE_DATE_EPOCH=1796191651
+ARG SOURCE_DATE_EPOCH=1796393175
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 COPY vendored/native-downloads/ /native/downloads/
 WORKDIR /native
@@ -59,7 +59,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
     ldconfig && \
     rm -rf /var/lib/apt/lists/* \
            /var/log/dpkg.log /var/log/alternatives.log /var/log/apt /var/cache/ldconfig/aux-cache /var/cache/fontconfig
-ARG SOURCE_DATE_EPOCH=1796191651
+ARG SOURCE_DATE_EPOCH=1796393175
 RUN groupadd -r swag && useradd -r -g swag -d /var/lib/swag -m swag && \
     mkdir -p /config /run/swag /tmp/nginx && chown -R swag:swag /config /run/swag /tmp/nginx && \
     : "${SOURCE_DATE_EPOCH:?SOURCE_DATE_EPOCH must be set for a reproducible build}" && \
@@ -78,7 +78,7 @@ LABEL org.opencontainers.image.licenses="GPL-3.0-only AND Apache-2.0 AND BSD-2-C
 LABEL org.opencontainers.image.title="SWAG"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/swag"
 LABEL org.opencontainers.image.description="SWAG is linuxserver.io's Secure Web Application Gateway: an nginx reverse proxy that obtains and renews Let's Encrypt certificates with certbot (HTTP or 45 DNS providers) and can ban abusers with fail2ban. This image runs it with nginx 1.30 and certbot 5.9 built from source on Ubuntu 24.04, as a non-root user, with linuxserver's configuration and proxy samples."
-LABEL org.opencontainers.image.version="5.10.0-CE-ubuntu24.04-r3"
+LABEL org.opencontainers.image.version="5.10.0-CE-ubuntu24.04-r4"
 LABEL org.opencontainers.image.revision="ff97d5dd935c583300a15cc77b77b4c457da838a"
 LABEL readystack.upstream.source="https://github.com/linuxserver/docker-swag"
 LABEL org.opencontainers.image.url="https://readystack.dev/products/swag"

@@ -6,13 +6,13 @@
 
 # SWAG: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/swag:5.10.0-CE-ubuntu24.04-r3`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/swag:5.10.0-CE-ubuntu24.04-r4`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [5.10.0-CE-ubuntu24.04-r3](https://github.com/readystack-dev/swag/releases/tag/5.10.0-CE-ubuntu24.04-r3)
-- Image: [`docker.io/readystack/swag:5.10.0-CE-ubuntu24.04-r3`](https://hub.docker.com/r/readystack/swag/tags), manifest digest `sha256:f7f9aad881b83c460f0fed072b8b57863911fbc5f80bd1183a5be6623e4ce6a9`
+- Release: [5.10.0-CE-ubuntu24.04-r4](https://github.com/readystack-dev/swag/releases/tag/5.10.0-CE-ubuntu24.04-r4)
+- Image: [`docker.io/readystack/swag:5.10.0-CE-ubuntu24.04-r4`](https://hub.docker.com/r/readystack/swag/tags), manifest digest `sha256:074bfb7e621c112d1227ae21a5c5ff5d3f8db7d71eec42e0671593037522888e`
 - Product page: https://readystack.dev/products/swag
 - Source and build recipe: https://readystack.dev/products/swag/recipe
-- Build trail: https://readystack.dev/products/swag/trail/5.10.0-CE-ubuntu24.04-r3
+- Build trail: https://readystack.dev/products/swag/trail/5.10.0-CE-ubuntu24.04-r4
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=swag
 
 ## The image
@@ -21,12 +21,12 @@ A single container running nginx as the non-root user swag (uid 999) on ports 80
 
 ## This release
 
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-02 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-04 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
   - Docker Scout counts 110 packages with copyleft licences (GPL, LGPL, MPL), 109 of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
 - Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`swag`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-02; the rebuilt image digest is the published one.
+- Rebuilt from this kit with network egress blocked on 2026-12-04; the rebuilt image digest is the published one.
 - Base: Ubuntu 24.04.
 
 The current grade, measured again every day, is on https://readystack.dev/products/swag.
@@ -35,7 +35,7 @@ SWAG is distributed under its upstream licence (GPL-3.0-only AND Apache-2.0 AND 
 
 ## Download
 
-From the [5.10.0-CE-ubuntu24.04-r3 release](https://github.com/readystack-dev/swag/releases/tag/5.10.0-CE-ubuntu24.04-r3): `ReadyStack-swag-5.10.0-CE-ubuntu24.04-r3.tar.gz` (387.2 MB), SHA-256 `dd055f0251a2efbace01b42feca0d8ba8ea10fa2b22468e3d1c22f043f4289f8`.
+From the [5.10.0-CE-ubuntu24.04-r4 release](https://github.com/readystack-dev/swag/releases/tag/5.10.0-CE-ubuntu24.04-r4): `ReadyStack-swag-5.10.0-CE-ubuntu24.04-r4.tar.gz` (390.5 MB), SHA-256 `8fd66805e2338c315bafe8165865f5b4259ff111e5570bab1e45ff0d05ef220c`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -47,18 +47,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-swag-5.10.0-CE-ubuntu24.04-r3.rebuild.json.sigstore ReadyStack-swag-5.10.0-CE-ubuntu24.04-r3.rebuild.json
+  --bundle ReadyStack-swag-5.10.0-CE-ubuntu24.04-r4.rebuild.json.sigstore ReadyStack-swag-5.10.0-CE-ubuntu24.04-r4.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-swag-5.10.0-CE-ubuntu24.04-r3.tar.gz
-cd 5.10.0-CE-ubuntu24.04-r3
+tar -xpzf ReadyStack-swag-5.10.0-CE-ubuntu24.04-r4.tar.gz
+cd 5.10.0-CE-ubuntu24.04-r4
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-swag-5.10.0-CE-ubuntu24.04-r3.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-swag-5.10.0-CE-ubuntu24.04-r4.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 
