@@ -6,14 +6,14 @@
       "reason": "USN-9006-1: perl-base 5.38.2-3.2ubuntu0.6 -> 5.38.2-3.2ubuntu0.7"
     },
     {
-      "min_version": "2.39-0ubuntu8.12",
+      "min_version": "2.39-0ubuntu8.13",
       "package": "libc-bin",
-      "reason": "UBUNTU-CVE-2026-84243: libc-bin 2.39-0ubuntu8.9 -> 2.39-0ubuntu8.12"
+      "reason": "UBUNTU-CVE-2026-100290, UBUNTU-CVE-2026-115819, UBUNTU-CVE-2026-121758, UBUNTU-CVE-2026-124024 \u2026: libc-bin 2.39-0ubuntu8.12 -> 2.39-0ubuntu8.13"
     },
     {
-      "min_version": "2.39-0ubuntu8.12",
+      "min_version": "2.39-0ubuntu8.13",
       "package": "libc6",
-      "reason": "UBUNTU-CVE-2026-84243: libc6 2.39-0ubuntu8.9 -> 2.39-0ubuntu8.12"
+      "reason": "CVE-2026-136270: libc6 2.39-0ubuntu8.12 -> 2.39-0ubuntu8.13"
     },
     {
       "min_version": "0.10.6-2ubuntu0.6",
@@ -21,9 +21,9 @@
       "reason": "USN-9187-1: libssh-4 0.10.6-2ubuntu0.5 -> 0.10.6-2ubuntu0.6"
     },
     {
-      "min_version": "2.6.1-2ubuntu0.8",
+      "min_version": "2.6.1-2ubuntu0.9",
       "package": "libexpat1",
-      "reason": "USN-9276-1: libexpat1 2.6.1-2ubuntu0.7 -> 2.6.1-2ubuntu0.8"
+      "reason": "CVE-2026-139881, CVE-2026-141595, CVE-2026-141596, UBUNTU-CVE-2026-139881 \u2026: libexpat1 2.6.1-2ubuntu0.8 -> 2.6.1-2ubuntu0.9"
     },
     {
       "min_version": "1.20.1-6ubuntu2.12",
@@ -57,7 +57,7 @@
     }
   ],
   "build_method": "source-rebuild-python",
-  "chain_id": 1473,
+  "chain_id": 1546,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -168,9 +168,9 @@
     "ref": "5.10.0-ls503",
     "repo": "https://github.com/linuxserver/docker-swag",
     "requirements_file": "readystack-requirements.txt",
-    "source_date_epoch": 1796393175,
+    "source_date_epoch": 1796797366,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 5.10.0-CE-ubuntu24.04-r4 was cut (2026-12-04T14:06:15Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit ff97d5dd935c, dated 2026-11-21T10:48:49Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release 5.10.0-CE-ubuntu24.04-r5 was cut (2026-12-09T06:22:46Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit ff97d5dd935c, dated 2026-11-21T10:48:49Z (source.commit_epoch).",
     "source_prep": [
       "cd /tmp && curl -fsSL --retry 5 -o base.tgz https://codeload.github.com/linuxserver/docker-baseimage-alpine-nginx/tar.gz/30e1ccd3ede168ba429f06371cf8c5f81b7b37f0 && curl -fsSL --retry 5 -o proxy.tgz https://codeload.github.com/linuxserver/reverse-proxy-confs/tar.gz/76eed75fdf5da41de268a61c6df673cb8ae6f5ba && printf '%s\\n' '686cc8de2e42c6850bf392766ed9790844e60fb47a30d3fd8e16c368f3527ac0  base.tgz' '22af7879e71e6f58654bd0fe3e95c503855d3bfa2471691d52a510f4cafc994f  proxy.tgz' | sha256sum -c - && mkdir -p base proxy /src/rs-defaults/nginx/proxy-confs && tar -xzf base.tgz -C base --strip-components 1 && tar -xzf proxy.tgz -C proxy --strip-components 1 && cp -R base/root/defaults/. /src/rs-defaults/ && cp -R /src/root/defaults/. /src/rs-defaults/ && cp proxy/*.sample /src/rs-defaults/nginx/proxy-confs/ && rm -rf base proxy base.tgz proxy.tgz && test -f /src/rs-defaults/nginx/nginx.conf.sample && test -f /src/rs-defaults/nginx/proxy.conf.sample && test \"$(ls /src/rs-defaults/nginx/proxy-confs | wc -l)\" -gt 300",
       "sed -i -e 's|#ssl_stapling on;|ssl_stapling on;|' -e 's|#ssl_stapling_verify on;|ssl_stapling_verify on;|' -e 's|#ssl_trusted_certificate /config/keys/cert.crt;|ssl_trusted_certificate /config/keys/cert.crt;|' /src/rs-defaults/nginx/ssl.conf.sample",
