@@ -349,8 +349,10 @@
 644	vendored/debs/libsqlite3-0_3.45.1-1ubuntu2.12_amd64.deb
 644	vendored/debs/libssh-4_0.10.6-2ubuntu0.6_amd64.deb
 644	vendored/debs/libxtables12_1.8.10-3ubuntu2_amd64.deb
+644	vendored/debs/login_1%3a4.13+dfsg1-4ubuntu3.4_amd64.deb
 644	vendored/debs/netbase_6.4_all.deb
 644	vendored/debs/openssl_3.0.13-0ubuntu3.18_amd64.deb
+644	vendored/debs/passwd_1%3a4.13+dfsg1-4ubuntu3.4_amd64.deb
 644	vendored/debs/perl-base_5.38.2-3.2ubuntu0.8_amd64.deb
 644	vendored/debs/readline-common_8.2-4build1_all.deb
 644	vendored/debs/tini_0.19.0-1_amd64.deb
@@ -1171,8 +1173,8 @@
 644	vendored/wheelhouse/azure_mgmt_core-1.6.0-py3-none-any.whl
 644	vendored/wheelhouse/azure_mgmt_dns-9.0.0-py3-none-any.whl
 644	vendored/wheelhouse/beautifulsoup4-4.15.0-py3-none-any.whl
-644	vendored/wheelhouse/boto3-1.45.1-py3-none-any.whl
-644	vendored/wheelhouse/botocore-1.45.1-py3-none-any.whl
+644	vendored/wheelhouse/boto3-1.45.2-py3-none-any.whl
+644	vendored/wheelhouse/botocore-1.45.2-py3-none-any.whl
 644	vendored/wheelhouse/bs4-0.0.2-py2.py3-none-any.whl
 644	vendored/wheelhouse/certbot-5.10.0-py3-none-any.whl
 644	vendored/wheelhouse/certbot_dns_acmedns-0.1.0-py2.py3-none-any.whl
@@ -1257,7 +1259,7 @@
 644	vendored/wheelhouse/mock-5.2.0-py3-none-any.whl
 644	vendored/wheelhouse/msal-1.40.0-py3-none-any.whl
 644	vendored/wheelhouse/msal_extensions-1.3.1-py3-none-any.whl
-644	vendored/wheelhouse/opentelemetry_api-1.46.1-py3-none-any.whl
+644	vendored/wheelhouse/opentelemetry_api-1.46.2-py3-none-any.whl
 644	vendored/wheelhouse/parsedatetime-2.6-py3-none-any.whl
 644	vendored/wheelhouse/pkb_client-2.3.1-py3-none-any.whl
 644	vendored/wheelhouse/proto_plus-1.29.0-py3-none-any.whl
