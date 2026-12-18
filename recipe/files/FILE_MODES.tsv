@@ -321,12 +321,12 @@
 775	vendored
 755	vendored/debs
 644	vendored/debs/ca-certificates_20261130ubuntu0.24.04.1_all.deb
-644	vendored/debs/curl_8.5.0-2ubuntu10.16_amd64.deb
+644	vendored/debs/curl_8.5.0-2ubuntu10.17_amd64.deb
 644	vendored/debs/dpkg_1.22.6ubuntu6.7_amd64.deb
 644	vendored/debs/iptables_1.8.10-3ubuntu2_amd64.deb
 644	vendored/debs/libbrotli1_1.1.0-2ubuntu0.1_amd64.deb
 644	vendored/debs/libcap2-bin_1%3a2.66-5ubuntu2.4_amd64.deb
-644	vendored/debs/libcurl4t64_8.5.0-2ubuntu10.16_amd64.deb
+644	vendored/debs/libcurl4t64_8.5.0-2ubuntu10.17_amd64.deb
 644	vendored/debs/libexpat1_2.6.1-2ubuntu0.9_amd64.deb
 644	vendored/debs/libgssapi-krb5-2_1.20.1-6ubuntu2.12_amd64.deb
 644	vendored/debs/libip4tc2_1.8.10-3ubuntu2_amd64.deb
@@ -353,7 +353,7 @@
 644	vendored/debs/netbase_6.4_all.deb
 644	vendored/debs/openssl_3.0.13-0ubuntu3.18_amd64.deb
 644	vendored/debs/passwd_1%3a4.13+dfsg1-4ubuntu3.4_amd64.deb
-644	vendored/debs/perl-base_5.38.2-3.2ubuntu0.8_amd64.deb
+644	vendored/debs/perl-base_5.38.2-3.2ubuntu0.9_amd64.deb
 644	vendored/debs/readline-common_8.2-4build1_all.deb
 644	vendored/debs/tini_0.19.0-1_amd64.deb
 644	vendored/debs/tzdata_2026f-0ubuntu0.24.04.1_all.deb
@@ -403,7 +403,7 @@
 644	vendored/native-debs/libpcre2-32-0_10.42-4ubuntu2.2_amd64.deb
 644	vendored/native-debs/libpcre2-dev_10.42-4ubuntu2.2_amd64.deb
 644	vendored/native-debs/libpcre2-posix3_10.42-4ubuntu2.2_amd64.deb
-644	vendored/native-debs/libperl5.38t64_5.38.2-3.2ubuntu0.8_amd64.deb
+644	vendored/native-debs/libperl5.38t64_5.38.2-3.2ubuntu0.9_amd64.deb
 644	vendored/native-debs/libquadmath0_14.2.0-4ubuntu2~24.04.2_amd64.deb
 644	vendored/native-debs/libsframe1_2.42-4ubuntu2.12_amd64.deb
 644	vendored/native-debs/libssl-dev_3.0.13-0ubuntu3.18_amd64.deb
@@ -414,8 +414,8 @@
 644	vendored/native-debs/lto-disabled-list_47_all.deb
 644	vendored/native-debs/make_4.3-4.1build2_amd64.deb
 644	vendored/native-debs/patch_2.7.6-7ubuntu0.24.04.2_amd64.deb
-644	vendored/native-debs/perl-modules-5.38_5.38.2-3.2ubuntu0.8_all.deb
-644	vendored/native-debs/perl_5.38.2-3.2ubuntu0.8_amd64.deb
+644	vendored/native-debs/perl-modules-5.38_5.38.2-3.2ubuntu0.9_all.deb
+644	vendored/native-debs/perl_5.38.2-3.2ubuntu0.9_amd64.deb
 644	vendored/native-debs/rpcsvc-proto_1.4.2-0ubuntu7_amd64.deb
 644	vendored/native-debs/xz-utils_5.6.1+really5.4.5-1ubuntu0.4_amd64.deb
 644	vendored/native-debs/zlib1g-dev_1%3a1.3.dfsg-3.1ubuntu2.3_amd64.deb
@@ -475,7 +475,7 @@
 644	vendored/python/debs/libmpfr6_4.2.1-1build1.1_amd64.deb
 644	vendored/python/debs/libncurses-dev_6.4+20240113-1ubuntu2.2_amd64.deb
 644	vendored/python/debs/libncurses6_6.4+20240113-1ubuntu2.2_amd64.deb
-644	vendored/python/debs/libperl5.38t64_5.38.2-3.2ubuntu0.8_amd64.deb
+644	vendored/python/debs/libperl5.38t64_5.38.2-3.2ubuntu0.9_amd64.deb
 644	vendored/python/debs/libpkgconf3_1.8.1-2build1_amd64.deb
 644	vendored/python/debs/libquadmath0_14.2.0-4ubuntu2~24.04.2_amd64.deb
 644	vendored/python/debs/libreadline-dev_8.2-4build1_amd64.deb
@@ -492,9 +492,9 @@
 644	vendored/python/debs/lto-disabled-list_47_all.deb
 644	vendored/python/debs/make_4.3-4.1build2_amd64.deb
 644	vendored/python/debs/patch_2.7.6-7ubuntu0.24.04.2_amd64.deb
-644	vendored/python/debs/perl-base_5.38.2-3.2ubuntu0.8_amd64.deb
-644	vendored/python/debs/perl-modules-5.38_5.38.2-3.2ubuntu0.8_all.deb
-644	vendored/python/debs/perl_5.38.2-3.2ubuntu0.8_amd64.deb
+644	vendored/python/debs/perl-base_5.38.2-3.2ubuntu0.9_amd64.deb
+644	vendored/python/debs/perl-modules-5.38_5.38.2-3.2ubuntu0.9_all.deb
+644	vendored/python/debs/perl_5.38.2-3.2ubuntu0.9_amd64.deb
 644	vendored/python/debs/pkg-config_1.8.1-2build1_amd64.deb
 644	vendored/python/debs/pkgconf-bin_1.8.1-2build1_amd64.deb
 644	vendored/python/debs/pkgconf_1.8.1-2build1_amd64.deb
@@ -1164,7 +1164,7 @@
 755	vendored/swag-src/rs-defaults/www
 644	vendored/swag-src/rs-defaults/www/index.html
 755	vendored/wheelhouse
-644	vendored/wheelhouse/acme-5.12.0-py3-none-any.whl
+644	vendored/wheelhouse/acme-5.12.1-py3-none-any.whl
 644	vendored/wheelhouse/annotated_types-0.8.0-py3-none-any.whl
 644	vendored/wheelhouse/anyio-4.16.0-py3-none-any.whl
 644	vendored/wheelhouse/azure_common-1.1.28-py2.py3-none-any.whl
@@ -1173,8 +1173,8 @@
 644	vendored/wheelhouse/azure_mgmt_core-1.6.0-py3-none-any.whl
 644	vendored/wheelhouse/azure_mgmt_dns-9.0.0-py3-none-any.whl
 644	vendored/wheelhouse/beautifulsoup4-4.15.0-py3-none-any.whl
-644	vendored/wheelhouse/boto3-1.45.2-py3-none-any.whl
-644	vendored/wheelhouse/botocore-1.45.2-py3-none-any.whl
+644	vendored/wheelhouse/boto3-1.45.3-py3-none-any.whl
+644	vendored/wheelhouse/botocore-1.45.3-py3-none-any.whl
 644	vendored/wheelhouse/bs4-0.0.2-py2.py3-none-any.whl
 644	vendored/wheelhouse/certbot-5.10.0-py3-none-any.whl
 644	vendored/wheelhouse/certbot_dns_acmedns-0.1.0-py2.py3-none-any.whl
@@ -1235,7 +1235,7 @@
 644	vendored/wheelhouse/dnslib-0.9.26-py3-none-any.whl
 644	vendored/wheelhouse/dnspython-2.9.2-py3-none-any.whl
 644	vendored/wheelhouse/domeneshop-0.4.4-py2.py3-none-any.whl
-644	vendored/wheelhouse/filelock-4.6.1-py3-none-any.whl
+644	vendored/wheelhouse/filelock-4.6.2-py3-none-any.whl
 644	vendored/wheelhouse/google_api_core-2.46.2-py3-none-any.whl
 644	vendored/wheelhouse/google_api_python_client-2.204.1-py3-none-any.whl
 644	vendored/wheelhouse/google_auth-2.63.7-py3-none-any.whl

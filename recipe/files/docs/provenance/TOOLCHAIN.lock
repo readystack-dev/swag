@@ -1,9 +1,9 @@
 {
   "apt_refresh": [
     {
-      "min_version": "5.38.2-3.2ubuntu0.8",
+      "min_version": "5.38.2-3.2ubuntu0.9",
       "package": "perl-base",
-      "reason": "USN-9806-1: perl-base 5.38.2-3.2ubuntu0.7 -> 5.38.2-3.2ubuntu0.8"
+      "reason": "UBUNTU-CVE-2017-20230, UBUNTU-CVE-2025-40909, UBUNTU-CVE-2026-139841, UBUNTU-CVE-2026-139842 \u2026: perl-base 5.38.2-3.2ubuntu0.8 -> 5.38.2-3.2ubuntu0.9"
     },
     {
       "min_version": "2.39-0ubuntu8.13",
@@ -69,10 +69,15 @@
       "min_version": "1:4.13+dfsg1-4ubuntu3.4",
       "package": "passwd",
       "reason": "USN-9867-1: passwd 1:4.13+dfsg1-4ubuntu3.2 -> 1:4.13+dfsg1-4ubuntu3.4"
+    },
+    {
+      "min_version": "8.5.0-2ubuntu10.17",
+      "package": "curl",
+      "reason": "CVE-2026-8926, UBUNTU-CVE-2026-111480, UBUNTU-CVE-2026-111481, UBUNTU-CVE-2026-111482 \u2026: curl 8.5.0-2ubuntu10.16 -> 8.5.0-2ubuntu10.17"
     }
   ],
   "build_method": "source-rebuild-python",
-  "chain_id": 1672,
+  "chain_id": 1693,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -183,9 +188,9 @@
     "ref": "5.10.0-ls503",
     "repo": "https://github.com/linuxserver/docker-swag",
     "requirements_file": "readystack-requirements.txt",
-    "source_date_epoch": 1797530507,
+    "source_date_epoch": 1797611650,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 5.10.0-CE-ubuntu24.04-r8 was cut (2026-12-17T18:01:47Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit ff97d5dd935c, dated 2026-11-21T10:48:49Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release 5.10.0-CE-ubuntu24.04-r9 was cut (2026-12-18T16:34:10Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit ff97d5dd935c, dated 2026-11-21T10:48:49Z (source.commit_epoch).",
     "source_prep": [
       "cd /tmp && curl -fsSL --retry 5 -o base.tgz https://codeload.github.com/linuxserver/docker-baseimage-alpine-nginx/tar.gz/30e1ccd3ede168ba429f06371cf8c5f81b7b37f0 && curl -fsSL --retry 5 -o proxy.tgz https://codeload.github.com/linuxserver/reverse-proxy-confs/tar.gz/76eed75fdf5da41de268a61c6df673cb8ae6f5ba && printf '%s\\n' '686cc8de2e42c6850bf392766ed9790844e60fb47a30d3fd8e16c368f3527ac0  base.tgz' '22af7879e71e6f58654bd0fe3e95c503855d3bfa2471691d52a510f4cafc994f  proxy.tgz' | sha256sum -c - && mkdir -p base proxy /src/rs-defaults/nginx/proxy-confs && tar -xzf base.tgz -C base --strip-components 1 && tar -xzf proxy.tgz -C proxy --strip-components 1 && cp -R base/root/defaults/. /src/rs-defaults/ && cp -R /src/root/defaults/. /src/rs-defaults/ && cp proxy/*.sample /src/rs-defaults/nginx/proxy-confs/ && rm -rf base proxy base.tgz proxy.tgz && test -f /src/rs-defaults/nginx/nginx.conf.sample && test -f /src/rs-defaults/nginx/proxy.conf.sample && test \"$(ls /src/rs-defaults/nginx/proxy-confs | wc -l)\" -gt 300",
       "sed -i -e 's|#ssl_stapling on;|ssl_stapling on;|' -e 's|#ssl_stapling_verify on;|ssl_stapling_verify on;|' -e 's|#ssl_trusted_certificate /config/keys/cert.crt;|ssl_trusted_certificate /config/keys/cert.crt;|' /src/rs-defaults/nginx/ssl.conf.sample",
